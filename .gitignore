@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Archives are published through GitHub Releases, not stored in git
+downloads/
+*.rar
+
+# Local / OS
+.DS_Store
+Thumbs.db
+*.log

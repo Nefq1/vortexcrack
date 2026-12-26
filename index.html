@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VortexCrack — твой вортекс в Minecraft</title>
+  <meta name="description" content="VortexCrack — стильная витрина сборок для Minecraft: свежие версии, быстрая установка и полный контроль настроек.">
+  <meta name="theme-color" content="#060606">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=5">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="lg" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#ffffff"/><stop offset=".5" stop-color="#c4c4c4"/><stop offset="1" stop-color="#6e6e6e"/>
+      </linearGradient>
+    </defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
+    <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5l6.74-6.76ZM16 8 2 22M17.5 15H9"/></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-8.5 8.5H4l1.8-3.4A8.5 8.5 0 1 1 21 12Z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="bg-glow bg-glow--1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--2" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--3" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="logo" href="#hero" aria-label="VortexCrack — на главную">
+      <img class="logo__mark" src="assets/logo-mark.png" alt="" width="768" height="511" draggable="false">
+      <span class="logo__text">Vortex<em>Crack</em></span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Основная навигация">
+      <a class="nav__link" href="#features">Возможности</a>
+      <a class="nav__link" href="#catalog">Каталог</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary btn--sm" href="#catalog">Скачать</a>
+      <button class="nav__burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <span class="badge-pill reveal"><i class="pulse-dot"></i> Сезон 2026 · Minecraft 1.16.5 – 26.2</span>
+          <h1 class="reveal" style="--d:80ms">Лучшие кряки читов<br><span class="grad-text">только у VortexCrack.</span></h1>
+          <p class="hero__lead reveal" style="--d:160ms">VortexCrack - Лучший сайт для скачки читов на Minecraft.</p>
+          <div class="hero__cta reveal" style="--d:240ms">
+            <a href="#catalog" class="btn btn--primary">Смотреть каталог <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="hero__visual reveal" style="--d:200ms">
+          <div class="hero__parallax">
+            <div class="logo-card" data-tilt>
+              <img class="logo-card__img" src="assets/logo.png" alt="VortexCrack — Кряки читов" width="1081" height="838" draggable="false">
+              <span class="logo-card__shine"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>ЛУЧШИЕ КРЯКИ</span><i>✦</i><span>БЫСТРАЯ УСТАНОВКА</span><i>✦</i><span>БЕЗОПАСНО</span><i>✦</i><span>VORTEXCRACK</span><i>✦</i><span>ЛУЧШИЕ ЧИТЫ</span><i>✦</i>
+        </div>
+        <div class="marquee__group">
+          <span>ЛУЧШИЕ КРЯКИ</span><i>✦</i><span>БЫСТРАЯ УСТАНОВКА</span><i>✦</i><span>БЕЗОПАСНО</span><i>✦</i><span>VORTEXCRACK</span><i>✦</i><span>ЛУЧШИЕ ЧИТЫ</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <section class="section features" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Почему VortexCrack</span>
+          <h2>Всё, что нужно.<br><span class="grad-text">Ничего лишнего.</span></h2>
+          <p>Витрина собрана так, чтобы от «хочу попробовать» до запуска прошло меньше минуты.</p>
+        </div>
+        <div class="features__grid">
+          <div class="reveal" style="--d:0ms"><article class="feature-card"><span class="feature-card__icon"><svg class="icon"><use href="#i-zap"/></svg></span><h3>Быстрая установка</h3><p>Скачай архив, распакуй и запусти — пара минут до игры.</p></article></div>
+          <div class="reveal" style="--d:70ms"><article class="feature-card"><span class="feature-card__icon"><svg class="icon"><use href="#i-sliders"/></svg></span><h3>Тонкая настройка</h3><p>Свои бинды, темы, пресеты и профили под каждый сервер.</p></article></div>
+          <div class="reveal" style="--d:140ms"><article class="feature-card"><span class="feature-card__icon"><svg class="icon"><use href="#i-refresh"/></svg></span><h3>Лаунчеры в комплекте</h3><p>Pulse и Nursultan идут с готовыми лаунчерами и окружением.</p></article></div>
+          <div class="reveal" style="--d:0ms"><article class="feature-card"><span class="feature-card__icon"><svg class="icon"><use href="#i-layers"/></svg></span><h3>Актуальные версии</h3><p>Minecraft 1.16.5, 1.21.11 и 26.2 — моды и готовые сборки.</p></article></div>
+          <div class="reveal" style="--d:70ms"><article class="feature-card"><span class="feature-card__icon"><svg class="icon"><use href="#i-feather"/></svg></span><h3>Чистые архивы</h3><p>Только нужные файлы: моды, api, библиотеки и ПРОЧИТАЙ.txt.</p></article></div>
+          <div class="reveal" style="--d:140ms"><article class="feature-card"><span class="feature-card__icon"><svg class="icon"><use href="#i-gamepad"/></svg></span><h3>Понятный запуск</h3><p>В каждом архиве лежит ПРОЧИТАЙ.txt с шагами установки.</p></article></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section catalog" id="catalog">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Каталог</span>
+          <h2>Выбери свою <span class="grad-text">сборку</span></h2>
+          <p>Шесть сборок уже доступны — выбирай свою и скачивай архив.</p>
+        </div>
+        <div class="catalog__filters reveal" id="catalogFilters" role="group" aria-label="Категории каталога" style="--d:120ms">
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Все <span class="filter-btn__count">6</span></button>
+          <button class="filter-btn" type="button" data-filter="visual" aria-pressed="false">Визуал <span class="filter-btn__count">1</span></button>
+        </div>
+        <div class="catalog__grid" id="catalogGrid">
+          <article class="product-card reveal-card" aria-label="Nuclear — кряк для Minecraft 1.21.11">
+            <div class="thumb thumb--logo">
+              <img class="thumb__logo" src="assets/cracks/nuclear.jpg" alt="Nuclear — логотип" width="640" height="640" loading="lazy" decoding="async">
+              <span class="thumb__badge thumb__badge--ver">1.21.11</span>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__head"><h3>Nuclear</h3></div>
+              <p>Nuclear 1.21.11: готовый мод и fabric-api в архиве — установи Fabric и перекинь файлы в mods.</p>
+              <ul class="product-card__meta"><li>Minecraft 1.21.11</li><li>Fabric</li><li>RAR</li></ul>
+              <div class="product-card__foot">
+                <span class="product-card__dl">v1.21.11 · 90,9 МБ</span>
+                <a class="btn btn--primary btn--sm btn-download" href="https://github.com/Nefquvich/vortexcrack/releases/download/builds/nuclear-1.21.11.rar" download data-name="Nuclear"><svg class="icon"><use href="#i-download"/></svg><span class="btn__label">Скачать</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="product-card reveal-card" aria-label="Nursultan — кряк для Minecraft 1.16.5 и 1.21.11">
+            <div class="thumb thumb--logo">
+              <img class="thumb__logo" src="assets/cracks/nursultan.jpg" alt="Nursultan — логотип" width="640" height="640" loading="lazy" decoding="async">
+              <span class="thumb__badge thumb__badge--ver">1.16.5 + 1.21.11</span>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__head"><h3>Nursultan</h3></div>
+              <p>Клиент Nursultan сразу для 1.16.5 и 1.21.11: лаунчер nursultan.exe и готовые данные в архиве.</p>
+              <ul class="product-card__meta"><li>Minecraft 1.16.5 / 1.21.11</li><li>Loader</li><li>RAR</li></ul>
+              <div class="product-card__foot">
+                <span class="product-card__dl">1.16.5 / 1.21.11 · 923,7 МБ</span>
+                <a class="btn btn--primary btn--sm btn-download" href="https://github.com/Nefquvich/vortexcrack/releases/download/builds/nursultan-1.16.5-1.21.11-loader.rar" download data-name="Nursultan"><svg class="icon"><use href="#i-download"/></svg><span class="btn__label">Скачать</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="product-card reveal-card" data-cat="visual" aria-label="Pulse — кряк для Minecraft 1.21.11">
+            <div class="thumb thumb--logo">
+              <img class="thumb__logo" src="assets/cracks/pulse.jpg" alt="Pulse — логотип" width="640" height="640" loading="lazy" decoding="async">
+              <span class="thumb__badge thumb__badge--ver">1.21.11</span>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__head"><h3>Pulse</h3></div>
+              <p>Pulse 1.21.11 с собственным лаунчером и Java-окружением: распакуй архив целиком и запусти launcher.exe.</p>
+              <ul class="product-card__meta"><li>Minecraft 1.21.11</li><li>Визуал</li><li>Launcher</li><li>RAR</li></ul>
+              <div class="product-card__foot">
+                <span class="product-card__dl">v1.21.11 · 545,2 МБ</span>
+                <a class="btn btn--primary btn--sm btn-download" href="https://github.com/Nefquvich/vortexcrack/releases/download/builds/pulse-1.21.11.rar" download data-name="Pulse"><svg class="icon"><use href="#i-download"/></svg><span class="btn__label">Скачать</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="product-card reveal-card" aria-label="SkyCore — кряк для Minecraft 26.2">
+            <div class="thumb thumb--logo">
+              <img class="thumb__logo" src="assets/cracks/skycore.jpg" alt="SkyCore — логотип" width="640" height="640" loading="lazy" decoding="async">
+              <span class="thumb__badge thumb__badge--ver">26.2</span>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__head"><h3>SkyCore</h3></div>
+              <p>SkyCore 26.2: SKYCORE.jar и api.jar в архиве — установи Fabric и положи моды в папку mods.</p>
+              <ul class="product-card__meta"><li>Minecraft 26.2</li><li>Fabric</li><li>RAR</li></ul>
+              <div class="product-card__foot">
+                <span class="product-card__dl">v26.2 · 133,8 МБ</span>
+                <a class="btn btn--primary btn--sm btn-download" href="https://github.com/Nefquvich/vortexcrack/releases/download/builds/skycore-26.2.rar" download data-name="SkyCore"><svg class="icon"><use href="#i-download"/></svg><span class="btn__label">Скачать</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="product-card reveal-card" aria-label="System — кряк для Minecraft 26.2">
+            <div class="thumb thumb--logo thumb--system">
+              <img class="thumb__logo" src="assets/cracks/system.png" alt="System — логотип" width="640" height="640" loading="lazy" decoding="async">
+              <span class="thumb__badge thumb__badge--ver">26.2</span>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__head"><h3>System</h3></div>
+              <p>System 26.2: mcgui, fabric-api и fix_mcgui.bat в комплекте. Инструкция — в файле ПРОЧИТАЙ.txt.</p>
+              <ul class="product-card__meta"><li>Minecraft 26.2</li><li>Fabric</li><li>RAR</li></ul>
+              <div class="product-card__foot">
+                <span class="product-card__dl">v26.2 · 22,3 МБ</span>
+                <a class="btn btn--primary btn--sm btn-download" href="https://github.com/Nefquvich/vortexcrack/releases/download/builds/system-26.2.rar" download data-name="System"><svg class="icon"><use href="#i-download"/></svg><span class="btn__label">Скачать</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="product-card reveal-card" aria-label="Winston — кряк для Minecraft 1.21.11">
+            <div class="thumb thumb--logo">
+              <img class="thumb__logo" src="assets/cracks/winston.jpg" alt="Winston — логотип" width="640" height="640" loading="lazy" decoding="async">
+              <span class="thumb__badge thumb__badge--ver">1.21.11</span>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__head"><h3>Winston</h3></div>
+              <p>Winston 1.21.11: winston.jar и fabric-api. Установи Fabric и перекинь моды в папку mods.</p>
+              <ul class="product-card__meta"><li>Minecraft 1.21.11</li><li>Fabric</li><li>RAR</li></ul>
+              <div class="product-card__foot">
+                <span class="product-card__dl">v1.21.11 · 224,1 МБ</span>
+                <a class="btn btn--primary btn--sm btn-download" href="https://github.com/Nefquvich/vortexcrack/releases/download/builds/winston-1.21.11.rar" download data-name="Winston"><svg class="icon"><use href="#i-download"/></svg><span class="btn__label">Скачать</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta__panel reveal">
+          <span class="eyebrow">Готов?</span>
+          <h2>Поймай <span class="grad-text">лучший чит!</span></h2>
+          <p>Свежий кряк уже ждет тебя в каталоге.</p>
+          <a href="#catalog" class="btn btn--primary btn--lg">Открыть каталог <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="logo" href="#hero" aria-label="VortexCrack">
+            <img class="logo__mark" src="assets/logo-mark.png" alt="" width="768" height="511" draggable="false">
+            <span class="logo__text">Vortex<em>Crack</em></span>
+          </a>
+          <p>Витрина сборок для Minecraft с характером. Для тех, кто любит свой стиль игры.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Навигация</h4>
+          <a href="#features">Возможности</a><a href="#catalog">Каталог</a>
+        </div>
+        <div class="footer__col">
+          <h4>Разделы</h4>
+          <a href="#features">Возможности</a><a href="#catalog">Каталог</a>
+        </div>
+        <div class="footer__col">
+          <h4>Сообщество</h4>
+          <a href="https://www.youtube.com/@Nefq2" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://t.me/TheNefq" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 VortexCrack. Все права защищены.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Наверх"><svg class="icon"><use href="#i-up"/></svg></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="chat-widget" id="chatWidget">
+    <section class="chat-panel" id="chatPanel" aria-label="Чат сообщества" aria-hidden="true">
+      <header class="chat-panel__head">
+        <div>
+          <strong class="chat-panel__title">Чат сообщества</strong>
+          <span class="chat-panel__status"><i class="pulse-dot"></i><span><b data-online-count>0</b> онлайн</span></span>
+        </div>
+        <button class="chat-panel__close" id="chatClose" type="button" aria-label="Закрыть чат"><svg class="icon"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="chat-panel__messages" id="chatMessages" role="log" aria-live="polite"></div>
+      <form class="chat-panel__form" id="chatForm" autocomplete="off">
+        <input class="chat-panel__input" id="chatInput" type="text" name="message" maxlength="280" placeholder="Написать сообщение…" aria-label="Сообщение">
+        <input class="chat-hp" id="chatWebsite" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="chat-panel__send" id="chatSend" type="submit" aria-label="Отправить"><svg class="icon"><use href="#i-send"/></svg></button>
+        <span class="chat-panel__hint" id="chatHint" role="status" aria-live="polite"></span>
+      </form>
+    </section>
+    <button class="chat-launcher" id="chatLauncher" type="button" aria-label="Открыть чат" aria-expanded="false" aria-controls="chatPanel">
+      <svg class="icon chat-launcher__icon"><use href="#i-chat"/></svg>
+      <span class="chat-launcher__text">Чат</span>
+      <span class="chat-launcher__online"><i class="pulse-dot"></i><b data-online-count>0</b></span>
+    </button>
+  </div>
+
+  <script src="js/main.js?v=8"></script>
+</body>
+</html>
